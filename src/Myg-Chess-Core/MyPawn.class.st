@@ -11,6 +11,18 @@ MyPawn >> id [
 	^ 'P'
 ]
 
+{ #category : 'testing' }
+MyPawn >> isOnStartingRank [
+	"est vrai si le pion est sur la deuxieme rangee de son camp"
+
+	| behind |
+	
+	behind := self isWhite ifTrue: [ square down ] ifFalse: [ square up ].
+	behind ifNil: [ ^ false ].
+	
+	^ (self isWhite ifTrue: [ behind down ] ifFalse: [ behind up ]) isNil
+]
+
 { #category : 'rendering' }
 MyPawn >> renderPieceOn: aSquare [ 
 	
@@ -20,9 +32,21 @@ MyPawn >> renderPieceOn: aSquare [
 { #category : 'rendering' }
 MyPawn >> targetSquaresLegal: aBoolean [
 
-	^ (self isWhite
-		   ifTrue: [ { square up } ]
-		   ifFalse: [ { square down } ]) select: [ :s |
-		  s notNil and: [
-			  s hasPiece not or: [ s contents color ~= color ] ] ]
+	| front twoAhead |
+	
+	front := self isWhite
+	
+		         ifTrue: [ square up ]
+		         ifFalse: [ square down ].
+		
+	(front notNil and: [ front hasPiece not ]) ifFalse: [ ^ {  } ].
+	self isOnStartingRank ifFalse: [ ^ { front } ].
+
+	twoAhead := self isWhite
+	
+		            ifTrue: [ front up ]
+		            ifFalse: [ front down ].
+		
+	(twoAhead notNil and: [ twoAhead hasPiece not ]) ifFalse: [ ^ { front } ].
+	^ { front. twoAhead }
 ]
