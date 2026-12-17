@@ -130,6 +130,12 @@ MyChessSquare >> foreground [
 ]
 
 { #category : 'testing' }
+MyChessSquare >> hasEnemy: aPiece [
+
+	^ self hasPiece and: [ self contents color ~= aPiece color ]
+]
+
+{ #category : 'testing' }
 MyChessSquare >> hasPiece [
 	
 	^ contents isNil not
