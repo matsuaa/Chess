@@ -6,6 +6,19 @@ Class {
 }
 
 { #category : 'accessing' }
+MyPawn >> captures [
+
+	| front squares |
+	front := self isWhite
+		         ifTrue: [ square up ]
+		         ifFalse: [ square down ].
+	front ifNil: [ ^ {  } ].
+	squares := { front left. front right }.
+	^ squares select: [ :s |
+		  s notNil and: [ s hasPiece and: [ s contents color ~= color ] ] ]
+]
+
+{ #category : 'accessing' }
 MyPawn >> forward [
 
 	| front twoAhead |
