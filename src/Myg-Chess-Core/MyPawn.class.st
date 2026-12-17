@@ -6,6 +6,24 @@ Class {
 }
 
 { #category : 'accessing' }
+MyPawn >> forward [
+
+	| front twoAhead |
+	front := self isWhite
+		         ifTrue: [ square up ]
+		         ifFalse: [ square down ].
+	(front notNil and: [ front hasPiece not ]) ifFalse: [ ^ {  } ].
+	self isOnStartingRank ifFalse: [ ^ { front } ].
+
+	twoAhead := self isWhite
+		            ifTrue: [ front up ]
+		            ifFalse: [ front down ].
+		
+	(twoAhead notNil and: [ twoAhead hasPiece not ]) ifFalse: [ ^ { front } ].
+	^ { front. twoAhead }
+]
+
+{ #category : 'accessing' }
 MyPawn >> id [
 
 	^ 'P'
@@ -32,21 +50,5 @@ MyPawn >> renderPieceOn: aSquare [
 { #category : 'rendering' }
 MyPawn >> targetSquaresLegal: aBoolean [
 
-	| front twoAhead |
-	
-	front := self isWhite
-	
-		         ifTrue: [ square up ]
-		         ifFalse: [ square down ].
-		
-	(front notNil and: [ front hasPiece not ]) ifFalse: [ ^ {  } ].
-	self isOnStartingRank ifFalse: [ ^ { front } ].
-
-	twoAhead := self isWhite
-	
-		            ifTrue: [ front up ]
-		            ifFalse: [ front down ].
-		
-	(twoAhead notNil and: [ twoAhead hasPiece not ]) ifFalse: [ ^ { front } ].
-	^ { front. twoAhead }
+	^ self forward , self captures
 ]
