@@ -170,6 +170,12 @@ MyChessSquare >> initialize [
 	self addEventHandlerOn: BlClickEvent do: [ :e | self click ]
 ]
 
+{ #category : 'testing' }
+MyChessSquare >> isEmpty [
+
+	^ self hasPiece not
+]
+
 { #category : 'accessing' }
 MyChessSquare >> left [
 
